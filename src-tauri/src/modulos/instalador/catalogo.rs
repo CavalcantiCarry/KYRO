@@ -1,7 +1,8 @@
 //! Catálogo de apps oferecidos no Instalador.
 //! - Fonte winget: o ID existe no repositório oficial (teste `todos_os_ids_existem`).
 //! - Fonte GitHub: release oficial do próprio projeto, com SHA-256 publicado.
-//! O ícone de cada app fica em `static/icones/<id em minúsculas>.png`.
+//! O ícone de cada app fica em `static/icones/<id em minúsculas>.png`, com
+//! caracteres fora de `a-z 0-9 . -` trocados por `_` (ex.: `2015+` → `2015_`).
 
 use serde::Serialize;
 

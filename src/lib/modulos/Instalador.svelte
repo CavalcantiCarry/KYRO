@@ -11,6 +11,11 @@
     semIcone = new Set(semIcone).add(k);
   }
 
+  /** Nome do arquivo do ícone: ID em minúsculas, trocando caracteres especiais por "_". */
+  function arquivoIcone(k: string) {
+    return `/icones/${k.replace(/[^a-z0-9.-]/g, "_")}.png`;
+  }
+
   const tarefa = $derived(inst.tarefaId === null ? undefined : tarefas.buscar(inst.tarefaId));
   const rodando = $derived(tarefa?.estado === "rodando" || tarefa?.estado === "pausada");
 
@@ -142,7 +147,7 @@
               {#if semIcone.has(k)}
                 <span class="icone letra" aria-hidden="true">{a.nome[0]}</span>
               {:else}
-                <img class="icone" src="/icones/{encodeURIComponent(k)}.png" alt="" loading="lazy" onerror={() => iconeFaltou(k)} />
+                <img class="icone" src={arquivoIcone(k)} alt="" loading="lazy" onerror={() => iconeFaltou(k)} />
               {/if}
               <span class="nome">{a.nome}</span>
               {#if a.fonte.tipo === "github"}
