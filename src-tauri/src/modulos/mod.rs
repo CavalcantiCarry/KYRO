@@ -4,6 +4,7 @@
 //! 3. registre os comandos em `lib.rs` e crie a tela em `src/lib/modulos/`.
 
 pub mod exemplo;
+pub mod instalador;
 pub mod tamanho_pastas;
 
 use serde::Serialize;
@@ -39,6 +40,13 @@ pub const MODULOS: &[ModuloInfo] = &[
         nome: "Tamanho de pastas",
         icone: "📁",
         descricao: "Mostra quanto espaço cada pasta ocupa.",
+        status: Status::Beta,
+    },
+    ModuloInfo {
+        id: "instalador",
+        nome: "Instalador de apps",
+        icone: "📦",
+        descricao: "Escolha vários apps e instale ou atualize todos de uma vez, pela fonte oficial (winget).",
         status: Status::Beta,
     },
     ModuloInfo {

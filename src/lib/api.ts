@@ -88,7 +88,44 @@ export interface ResultadoAcao {
   erros: string[];
 }
 
+export interface AppCatalogo {
+  id: string;
+  nome: string;
+  categoria: string;
+  fonte: { tipo: "winget" } | { tipo: "github"; repo: string };
+}
+
+export interface Instalado {
+  versao: string;
+  disponivel: string | null;
+}
+
+export interface StatusInstalador {
+  winget: string | null;
+  /** chave = ID em minúsculas */
+  instalados: Record<string, Instalado>;
+}
+
+export type EstadoItemInstalador =
+  | "aguardando"
+  | "instalando"
+  | "atualizando"
+  | "concluido"
+  | "atualizado"
+  | "erro";
+
+export interface EventoItemInstalador {
+  tarefa: number;
+  id: string;
+  estado: EstadoItemInstalador;
+  mensagem: string;
+}
+
 export const api = {
+  instCatalogo: () => invoke<AppCatalogo[]>("instalador_catalogo"),
+  instStatus: () => invoke<StatusInstalador>("instalador_status"),
+  instIniciar: (ids: string[]) => invoke<number>("instalador_iniciar", { ids }),
+
   modulosListar: () => invoke<ModuloInfo[]>("modulos_listar"),
   configObter: <T>(chave: string) => invoke<T | null>("config_obter", { chave }),
   configDefinir: (chave: string, valor: unknown) => invoke<void>("config_definir", { chave, valor }),

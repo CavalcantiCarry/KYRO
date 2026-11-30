@@ -35,6 +35,15 @@ impl Contexto {
         self.id
     }
 
+    pub fn app(&self) -> &AppHandle {
+        &self.app
+    }
+
+    /// Emite um evento próprio do módulo (ex.: estado de cada item de uma tarefa).
+    pub fn emitir<S: Serialize + Clone>(&self, evento: &str, dados: S) {
+        let _ = self.app.emit(evento, dados);
+    }
+
     /// Deve ser chamado com frequência pelo trabalho. Bloqueia enquanto pausada.
     pub fn checar(&self) -> Result<(), Cancelada> {
         loop {

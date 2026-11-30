@@ -6,11 +6,16 @@
   import Exemplo from "$lib/modulos/Exemplo.svelte";
   import Planejado from "$lib/modulos/Planejado.svelte";
   import TamanhoPastas from "$lib/modulos/TamanhoPastas.svelte";
+  import Instalador from "$lib/modulos/Instalador.svelte";
 
   type Tema = "sistema" | "claro" | "escuro";
 
   // Telas implementadas, por id de módulo. Módulos sem tela usam <Planejado>.
-  const telas: Record<string, typeof Exemplo> = { exemplo: Exemplo, tamanho_pastas: TamanhoPastas };
+  const telas: Record<string, typeof Exemplo> = {
+    exemplo: Exemplo,
+    tamanho_pastas: TamanhoPastas,
+    instalador: Instalador,
+  };
 
   let modulos = $state<ModuloInfo[]>([]);
   let ativoId = $state<string>("exemplo");
